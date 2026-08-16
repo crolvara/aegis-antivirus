@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+venv/
+
+# Runtime data. Everything under data/ is generated or user-specific except
+# the YARA rules, which are source and must be tracked.
+data/*
+!data/yara/
+data/yara/*
+!data/yara/*.yar
+
+# Local Claude Code settings (machine-specific paths)
+.claude/settings.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
