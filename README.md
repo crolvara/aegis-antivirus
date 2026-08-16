@@ -108,6 +108,12 @@ File Shield picks it up and quarantines it within seconds. The standard EICAR
 test file also works (by hash and by YARA rule), but Windows Defender usually
 deletes it first — hence the custom marker.
 
+> **Note:** this README contains the marker above verbatim, so Aegis will
+> quarantine *this file* if you edit it inside a watched folder. Do not clone
+> the project into `Downloads`, `Desktop` or `%TEMP%`, or add the project
+> directory to *Settings → Exclusions*. See
+> [Known issues](#known-issues).
+
 ## Scope and limitations
 
 This is a user-mode application. Compared to a commercial endpoint product it
