@@ -97,7 +97,7 @@ class SettingsPage(ScrollPage):
             )
         )
         # YARA rules that failed to compile are skipped at start-up so the app
-        # still runs — but silently skipping a detection rule is not acceptable.
+        # still runs - but silently skipping a detection rule is not acceptable.
         self._yara_banner = Banner()
         card.body.addWidget(self._yara_banner)
         self._sync_yara_banner()
@@ -139,7 +139,7 @@ class SettingsPage(ScrollPage):
         vt_key.saved.connect(lambda value: self._save_key("virustotal_api_key", value))
         abuse_key = SecretField(
             self._ctx.config.get("abusech_auth_key", ""),
-            "optional — from auth.abuse.ch",
+            "optional - from auth.abuse.ch",
         )
         abuse_key.saved.connect(lambda value: self._save_key("abusech_auth_key", value))
 
@@ -218,7 +218,7 @@ class SettingsPage(ScrollPage):
         card.body.addWidget(
             SettingRow(
                 "Maximum file size",
-                "Larger files are skipped — hashing them slows the scan down.",
+                "Larger files are skipped - hashing them slows the scan down.",
                 max_size,
             )
         )
@@ -229,13 +229,13 @@ class SettingsPage(ScrollPage):
     def _build_exclusions(self) -> None:
         card = Card(
             "Exclusions",
-            "Folders that are never scanned. Use sparingly — what is excluded "
+            "Folders that are never scanned. Use sparingly - what is excluded "
             "is not protected.",
             icon_name="folder",
         )
         editor = FolderListEditor(
             "exclusions", self._ctx,
-            empty_text="No exclusions — everything is scanned.",
+            empty_text="No exclusions - everything is scanned.",
             dialog_title="Choose a folder to exclude",
         )
         editor.changed.connect(
@@ -255,7 +255,7 @@ class SettingsPage(ScrollPage):
             label(
                 "Aegis is user-mode protection: signatures, YARA rules, PE heuristics "
                 "and behavioural watchers. It complements Windows Defender rather than "
-                "replacing it — there is no kernel driver, firewall or web shield.",
+                "replacing it - there is no kernel driver, firewall or web shield.",
                 variant="dim", wrap=True,
             )
         )
@@ -287,7 +287,7 @@ class SettingsPage(ScrollPage):
         worker = UpdateWorker(self._ctx, full=full, parent=self)
         self._update_worker = worker
         worker.done.connect(self._on_update_done)
-        # finished fires even if run() died — the buttons must come back.
+        # finished fires even if run() died - the buttons must come back.
         worker.finished.connect(self._on_update_thread_done)
         worker.finished.connect(worker.deleteLater)
         worker.start()
@@ -305,7 +305,7 @@ class SettingsPage(ScrollPage):
         if dialogs.ask(
             self, "Full update",
             "Download the entire MalwareBazaar database?",
-            detail="It holds millions of hashes — downloading and importing can take "
+            detail="It holds millions of hashes - downloading and importing can take "
                    "several minutes and a few hundred megabytes of traffic.",
             confirm_text="Download",
         ):

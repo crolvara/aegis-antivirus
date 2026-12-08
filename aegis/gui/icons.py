@@ -1,4 +1,4 @@
-"""Vector icon set drawn at runtime — no binary assets, crisp at any DPI.
+"""Vector icon set drawn at runtime - no binary assets, crisp at any DPI.
 
 Every icon is authored on a 24x24 grid with a 2px stroke (a lucide-like
 language) so the whole set shares one optical weight. Icons are rendered into
@@ -42,7 +42,7 @@ def _circle(p: QPainter, cx: float, cy: float, r: float) -> None:
 
 
 def _dot(p: QPainter, cx: float, cy: float) -> None:
-    """A round-cap point — renders as a filled dot of the current pen width."""
+    """A round-cap point - renders as a filled dot of the current pen width."""
     p.drawPoint(QPointF(cx, cy))
 
 
@@ -123,7 +123,7 @@ def _i_archive(p: QPainter) -> None:
 
 
 def _i_sliders(p: QPainter) -> None:
-    """Two tracks only — three become mush below 20px."""
+    """Two tracks only - three become mush below 20px."""
     _line(p, 3.6, 8.4, 12.0, 8.4)
     _line(p, 17.4, 8.4, 20.4, 8.4)
     _circle(p, 14.7, 8.4, 2.6)
@@ -242,7 +242,7 @@ def _i_virus(p: QPainter) -> None:
         x2, y2 = 12 + 8.4 * math.cos(rad), 12 - 8.4 * math.sin(rad)
         _line(p, x1, y1, x2, y2)
         _dot(p, x2, y2)
-    # capsid dots — what separates a virus from a gear at 20px
+    # capsid dots - what separates a virus from a gear at 20px
     _dot(p, 10.4, 11.0)
     _dot(p, 13.4, 13.2)
 
@@ -296,7 +296,7 @@ def _i_download(p: QPainter) -> None:
 
 
 def _i_key(p: QPainter) -> None:
-    """Horizontal key — the teeth stay legible where a diagonal shaft hides them."""
+    """Horizontal key - the teeth stay legible where a diagonal shaft hides them."""
     _circle(p, 7.4, 12.0, 3.8)
     _line(p, 11.2, 12.0, 20.6, 12.0)
     _line(p, 16.6, 12.0, 16.6, 15.8)
@@ -379,7 +379,7 @@ def pixmap(name: str, color: str = "#E9EDF7", size: int = 20, stroke: float = 2.
     px.fill(Qt.transparent)
     painter = QPainter(px)
     painter.setRenderHint(QPainter.Antialiasing)
-    # A painter on a DPR-aware pixmap already works in logical coordinates —
+    # A painter on a DPR-aware pixmap already works in logical coordinates -
     # multiplying by dpr here would draw oversized and clip at the logical edge.
     painter.scale(size / GRID, size / GRID)
     painter.setPen(

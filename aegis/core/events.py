@@ -1,4 +1,4 @@
-"""Append-only event log — the data behind the dashboard activity feed.
+"""Append-only event log - the data behind the dashboard activity feed.
 
 Stored as JSON Lines in `data/events.log`, trimmed to the last MAX_EVENTS
 entries so it can never grow without bound. Writes are best-effort: a failing
@@ -56,7 +56,7 @@ def parse_when(value) -> datetime | None:
     """ISO string -> aware local datetime; None for anything unparsable.
 
     Shared by every place that renders a stored timestamp, so a non-string
-    value smuggled in through a hand-edited JSON file degrades to "—" instead
+    value smuggled in through a hand-edited JSON file degrades to "-" instead
     of a TypeError in a paint path.
     """
     if not isinstance(value, str) or not value:
@@ -89,7 +89,7 @@ def _read_lines() -> list[str]:
 
     A single bad byte (interrupted write, disk glitch) must not make the whole
     feed unreadable: decoding leniently keeps every intact line, the broken one
-    simply fails to parse as JSON and is skipped — and the next trim drops it.
+    simply fails to parse as JSON and is skipped - and the next trim drops it.
     """
     try:
         return LOG_PATH.read_bytes().decode("utf-8", errors="replace").splitlines()
@@ -110,7 +110,7 @@ def _trim() -> None:
 
 
 def recent(limit: int = 6) -> list[Event]:
-    """Newest first. Never raises — the dashboard refreshes through this."""
+    """Newest first. Never raises - the dashboard refreshes through this."""
     lines = _read_lines()
     events: list[Event] = []
     for line in reversed(lines):

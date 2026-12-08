@@ -1,5 +1,5 @@
 """Quarantine: review isolated files, restore what was a false positive,
-delete the rest — with the destructive path deliberately the harder one."""
+delete the rest - with the destructive path deliberately the harder one."""
 
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ def _fmt_date(iso: str) -> str:
     # Spelled-out month: "08/09" reads as September to a US reader and as
     # August to everyone else, and the column is too important to be ambiguous.
     moment = events.parse_when(iso)
-    return moment.strftime("%d %b %Y, %H:%M") if moment is not None else "—"
+    return moment.strftime("%d %b %Y, %H:%M") if moment is not None else "-"
 
 
 class QuarantinePage(ScrollPage):
@@ -42,7 +42,7 @@ class QuarantinePage(ScrollPage):
         self.body.addWidget(
             PageHeader(
                 "Quarantine",
-                "Isolated files — neutralised and unable to run",
+                "Isolated files - neutralised and unable to run",
                 right=refresh_btn,
             )
         )
@@ -84,7 +84,7 @@ class QuarantinePage(ScrollPage):
         self.body.addWidget(frame, 1)
 
         self._footer = label(
-            "Only restore a file if you are certain it is safe — a restored file "
+            "Only restore a file if you are certain it is safe - a restored file "
             "becomes executable again.",
             variant="mute", wrap=True,
         )
@@ -183,7 +183,7 @@ class QuarantinePage(ScrollPage):
             # Tell File Shield to ignore the path first: the restore writes the
             # file back into a watched folder, and the shield would otherwise
             # quarantine it again within seconds. Hooked *inside* restore(),
-            # because the final path is not always the original one — an
+            # because the final path is not always the original one - an
             # occupied path gets a `restored_` prefix, and suppressing only the
             # original left that variant to be re-quarantined.
             shield = self._ctx.file_shield
@@ -230,7 +230,7 @@ class QuarantinePage(ScrollPage):
         )
         if not dialogs.ask(
             self, "Delete forever", question,
-            detail=f"{names}\n\nThis cannot be undone — the files cannot be restored "
+            detail=f"{names}\n\nThis cannot be undone - the files cannot be restored "
                    "afterwards.",
             confirm_text="Delete forever",
             destructive=True,

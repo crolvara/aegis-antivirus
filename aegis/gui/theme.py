@@ -2,8 +2,8 @@
 
 The whole UI is built on a small set of tokens instead of ad-hoc values, so a
 single change here propagates everywhere. Semantic "tones" (ok / warn / bad /
-info / neutral) drive every colored surface — badge, chip, banner, card tint,
-status dot — via the dynamic Qt property `tone`, which keeps per-instance
+info / neutral) drive every colored surface - badge, chip, banner, card tint,
+status dot - via the dynamic Qt property `tone`, which keeps per-instance
 stylesheets out of the widget code.
 """
 
@@ -32,7 +32,7 @@ COLORS = {
     "info": "#58A6FF",
 }
 
-# Semantic tones — the only vocabulary the pages should use for status color.
+# Semantic tones - the only vocabulary the pages should use for status color.
 TONES = {
     "ok": COLORS["accent"],
     "warn": COLORS["warning"],
@@ -162,7 +162,7 @@ QFrame[card="true"] {{
 QFrame[card="true"][interactive="true"]:hover {{ border-color: {C['border_strong']}; }}
 QFrame[card="true"][interactive="true"]:focus {{ border: 1px solid {C['accent']}; }}
 /* two-line file cell used in every results table (global rule, not a
-   per-instance stylesheet — these are created once per row) */
+   per-instance stylesheet - these are created once per row) */
 QLabel[fileName="true"] {{ color: {C['text']}; font-weight: 600; }}
 QLabel[filePath="true"] {{ color: {C['text_mute']}; font-size: 11px; }}
 QFrame[card="true"][selected="true"] {{

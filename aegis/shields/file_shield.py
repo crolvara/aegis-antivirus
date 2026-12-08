@@ -39,7 +39,7 @@ STOP_JOIN_TIMEOUT = 5.0
 
 @dataclass
 class _Tracked:
-    path: str            # as reported by the OS — the key is case-folded
+    path: str            # as reported by the OS - the key is case-folded
     first_seen: float
     last_size: int = -1
     stable_checks: int = 0
@@ -70,7 +70,7 @@ class FileShield:
         quarantine: Quarantine,
         on_detection: Callable[[ScanResult, str], None],
     ) -> None:
-        """on_detection(result, action) — action is 'quarantined' or 'detected'."""
+        """on_detection(result, action) - action is 'quarantined' or 'detected'."""
         self._config = config
         self._scanner = scanner
         self._quarantine = quarantine
@@ -84,7 +84,7 @@ class FileShield:
         # Replaced on every start(): a worker only ever watches the event it
         # was born with, so a stop()/start() pair cannot revive an old thread
         # that was still winding down (it used to keep looping after the
-        # shared flag was cleared — two workers draining one queue).
+        # shared flag was cleared - two workers draining one queue).
         self._stop = threading.Event()
         self._recently_scanned: dict[str, tuple[float, int, int]] = {}
         self._suppressed: dict[str, float] = {}
@@ -93,7 +93,7 @@ class FileShield:
 
     @property
     def running(self) -> bool:
-        """The observer exists — the shield is switched on."""
+        """The observer exists - the shield is switched on."""
         return self._observer is not None
 
     @property
@@ -116,7 +116,7 @@ class FileShield:
 
         Restoring a file from quarantine writes it back into a watched folder,
         which the shield would see as a new file and immediately quarantine
-        again — the user could never get their false positive back.
+        again - the user could never get their false positive back.
         """
         with self._lock:
             self._suppressed[norm(filepath)] = time.monotonic() + seconds
@@ -195,7 +195,7 @@ class FileShield:
             seen = self._recently_scanned.get(key)
             # Same path *and* same bytes: the tail of a copy storm. Different
             # bytes (a file created empty and filled later, or replaced) go
-            # through — dedup by path alone let those slip past unscanned.
+            # through - dedup by path alone let those slip past unscanned.
             if seen is not None and now - seen[0] < RESCAN_WINDOW and seen[1:] == signature:
                 return
             if key not in self._pending:

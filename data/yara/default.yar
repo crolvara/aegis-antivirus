@@ -1,4 +1,4 @@
-// Aegis Antivirus — default detection rules.
+// Aegis Antivirus - default detection rules.
 // Note: the EICAR rule matches on two partial fragments (never the full canonical
 // string) so this rules file itself does not trip other AV engines.
 

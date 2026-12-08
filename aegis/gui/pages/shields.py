@@ -30,7 +30,7 @@ class ShieldCard(Card):
     ) -> None:
         badge = Badge("", "neutral")
         switch = ToggleSwitch()
-        switch.setAccessibleName(f"{title} — turn on/off")
+        switch.setAccessibleName(f"{title} - turn on/off")
 
         right = QWidget()
         right_layout = QHBoxLayout(right)
@@ -58,7 +58,7 @@ class ShieldCard(Card):
         """Reflect actual state without re-entering the toggle handler.
 
         `idle` = switched on but watching no folder (empty list, or every
-        folder missing/unplugged) — on, yet protecting nothing.
+        folder missing/unplugged) - on, yet protecting nothing.
         """
         self._switch.blockSignals(True)
         self._switch.setChecked(checked)
@@ -94,7 +94,7 @@ class ShieldsPage(ScrollPage):
 
         self._watched = FolderListEditor(
             "watched_folders", ctx,
-            empty_text="No watched folders — File Shield has nothing to monitor.",
+            empty_text="No watched folders - File Shield has nothing to monitor.",
             dialog_title="Choose a folder to watch",
         )
         self._file_card = ShieldCard(
@@ -103,14 +103,14 @@ class ShieldsPage(ScrollPage):
             "Automatically scans every new or modified file in the watched folders. "
             "A detected threat is quarantined (if automatic quarantine is on).",
             "Watched folders",
-            "Typically Downloads, Desktop and the temp folder — that is where new files land.",
+            "Typically Downloads, Desktop and the temp folder - that is where new files land.",
             self._watched,
         )
         self.body.addWidget(self._file_card)
 
         self._protected = FolderListEditor(
             "protected_folders", ctx,
-            empty_text="No protected folders — Ransomware Shield has nothing to guard.",
+            empty_text="No protected folders - Ransomware Shield has nothing to guard.",
             dialog_title="Choose a folder to protect",
         )
         self._ransom_card = ShieldCard(
@@ -167,7 +167,7 @@ class ShieldsPage(ScrollPage):
         return self._ctx.file_shield.running, self._ctx.ransomware_shield.running
 
     def _idle_state(self) -> tuple[bool, bool]:
-        """Running but watching no folder at all — on paper on, in practice off."""
+        """Running but watching no folder at all - on paper on, in practice off."""
         file_shield, ransom = self._ctx.file_shield, self._ctx.ransomware_shield
         return (
             file_shield is not None and file_shield.running and not file_shield.active,
@@ -184,7 +184,7 @@ class ShieldsPage(ScrollPage):
         if idle:
             self._banner.show_message(
                 f"{' and '.join(idle)} {'is' if len(idle) == 1 else 'are'} on but watching no "
-                "folder — add at least one existing folder below, otherwise nothing is monitored.",
+                "folder - add at least one existing folder below, otherwise nothing is monitored.",
                 "warn", "alert",
             )
         elif file_on and ransom_on:

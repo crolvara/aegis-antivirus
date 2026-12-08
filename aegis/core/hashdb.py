@@ -42,7 +42,7 @@ class HashDB:
     def lookup(self, sha256: str) -> str | None:
         """Return the malware family name if the hash is known, else None.
 
-        Shield worker threads can still be mid-scan when the app shuts down —
+        Shield worker threads can still be mid-scan when the app shuts down -
         after close() every reader degrades to "unknown" instead of raising
         sqlite3.ProgrammingError from a background thread.
         """
@@ -70,7 +70,7 @@ class HashDB:
             )
             self._conn.commit()
             # rowcount counts only rows actually inserted (ignored ones are
-            # not modifications) — no need for two COUNT(*) scans per batch.
+            # not modifications) - no need for two COUNT(*) scans per batch.
             return max(cursor.rowcount, 0)
 
     def count(self) -> int:

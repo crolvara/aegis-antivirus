@@ -69,7 +69,7 @@ class ScanWorker(QThread):
 
 
 class VirusTotalWorker(QThread):
-    """Network lookup off the GUI thread — the old inline call froze the window."""
+    """Network lookup off the GUI thread - the old inline call froze the window."""
 
     done = Signal(object)
 
@@ -178,11 +178,11 @@ class ScanPage(ScrollPage):
         types_row.setSpacing(SPACE["md"])
         for key, icon_name, title, description in (
             (QUICK, "zap", "Quick",
-             "Downloads, desktop, documents, temporary files and startup entries. ~1–3 min."),
+             "Downloads, desktop, documents, temporary files and startup entries. ~1-3 min."),
             (FULL, "hard-drive", "Full",
              "Every local drive. The most thorough option, but it can take hours."),
             (CUSTOM, "folder", "Custom folder",
-             "Scans only a folder you point at — handy for checking a fresh download."),
+             "Scans only a folder you point at - handy for checking a fresh download."),
         ):
             card = ScanTypeCard(key, icon_name, title, description)
             card.clicked.connect(self._select_mode)
@@ -226,7 +226,7 @@ class ScanPage(ScrollPage):
         self._current_file.setVisible(False)
         self._progress_card.body.addWidget(self._current_file)
 
-        # Idle hint and live metrics occupy the same slot — showing "0 / 0"
+        # Idle hint and live metrics occupy the same slot - showing "0 / 0"
         # before anything has run is noise, not information.
         self._idle_hint = label(
             "Pick a scan type and press “Start scan”.", variant="dim"
@@ -364,7 +364,7 @@ class ScanPage(ScrollPage):
         self._m_scanned.setText("0")
         self._m_threats.setText("0")
         self._m_threats.setStyleSheet("")
-        self._status_label.setText(f"{caption} — preparing…")
+        self._status_label.setText(f"{caption} - preparing…")
         self._elapsed_label.setText("00:00")
         self._progress.setVisible(True)
         self._idle_hint.setVisible(False)
@@ -385,7 +385,7 @@ class ScanPage(ScrollPage):
         worker.finding.connect(self._on_finding)
         worker.finished_scan.connect(self._on_finished)
         worker.failed.connect(self._on_failed)
-        # QThread.finished fires even when run() raised — it, not finished_scan,
+        # QThread.finished fires even when run() raised - it, not finished_scan,
         # is what guarantees the page returns to a usable state.
         worker.finished.connect(self._on_worker_done)
         worker.finished.connect(worker.deleteLater)
@@ -450,7 +450,7 @@ class ScanPage(ScrollPage):
         self._quarantine_all.setVisible(True)
         if len(self._results) > MAX_RESULT_ROWS:
             self._results_title.setText(
-                f"Results ({len(self._results)} — showing the first {MAX_RESULT_ROWS})"
+                f"Results ({len(self._results)} - showing the first {MAX_RESULT_ROWS})"
             )
             return
         self._results_title.setText(f"Results ({len(self._results)})")
@@ -494,7 +494,7 @@ class ScanPage(ScrollPage):
         return cell
 
     def _on_finished(self, summary: ScanSummary) -> None:
-        """Scan completed normally — report it. UI reset happens in
+        """Scan completed normally - report it. UI reset happens in
         _on_worker_done, which runs for failed scans too."""
         self._summary_seen = True
         self._tick()
@@ -504,7 +504,7 @@ class ScanPage(ScrollPage):
         duration = self._duration(self._elapsed)
 
         if found == 0 and summary.cancelled:
-            # Not a clean bill of health — the scan did not finish.
+            # Not a clean bill of health - the scan did not finish.
             self._banner.show_message(
                 f"Scan stopped early: no threats in the {format_count(summary.scanned)} files "
                 f"checked in {duration}. The rest was not scanned.",
@@ -536,7 +536,7 @@ class ScanPage(ScrollPage):
         events.log("scan", "Scan stopped with an error", message)
 
     def _on_worker_done(self) -> None:
-        """Always runs when the thread ends — including after an exception."""
+        """Always runs when the thread ends - including after an exception."""
         self._timer.stop()
         self._progress.setVisible(False)
         self._set_running(False)
@@ -545,7 +545,7 @@ class ScanPage(ScrollPage):
         self._worker = None
         self.scan_state_changed.emit(False)
         if not self._summary_seen:
-            # run() died before either signal — never leave the page stuck.
+            # run() died before either signal - never leave the page stuck.
             self._status_label.setText("Scan stopped unexpectedly")
             self._banner.show_message(
                 "The scan stopped unexpectedly. Please try again.", "bad", "alert"
@@ -647,7 +647,7 @@ class ScanPage(ScrollPage):
 
     def _on_vt_done(self, report, button, worker: VirusTotalWorker) -> None:
         try:
-            # The row may be gone — a new scan clears the table while the
+            # The row may be gone - a new scan clears the table while the
             # lookup is in flight, which deletes this button.
             button.setEnabled(True)
             button.setToolTip("Check on VirusTotal")

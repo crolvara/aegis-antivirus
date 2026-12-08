@@ -23,7 +23,7 @@ def format_when(iso: str) -> str:
         return "never"
     moment = events.parse_when(iso)
     if moment is None:
-        return "—"
+        return "-"
     delta = datetime.now(timezone.utc).astimezone() - moment
     seconds = delta.total_seconds()
     if seconds < 60:
@@ -202,7 +202,7 @@ class DashboardPage(ScrollPage):
         text_col.setSpacing(0)
         caption_label = ElidedLabel(caption, Qt.ElideRight)
         caption_label.setStyleSheet(f"color: {COLORS['text_mute']}; font-size: 12px;")
-        value = ElidedLabel("—", Qt.ElideRight)
+        value = ElidedLabel("-", Qt.ElideRight)
         text_col.addWidget(caption_label)
         text_col.addWidget(value)
         holder.addWidget(glyph, 0, Qt.AlignVCenter)

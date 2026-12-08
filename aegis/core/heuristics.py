@@ -1,7 +1,7 @@
 """Static heuristics for PE executables: packing, suspicious imports, anomalies.
 
 Produces a 0-100 suspicion score with human-readable reasons. A score is a
-hint, never a verdict — results above the configured threshold are reported
+hint, never a verdict - results above the configured threshold are reported
 as "suspicious", not "infected".
 """
 
@@ -48,7 +48,7 @@ def analyze_pe(filepath: str) -> tuple[int, list[str]]:
 
     Never raises. pefile signals the obvious cases with PEFormatError, but a
     damaged header can surface as AttributeError/IndexError/struct.error deep
-    inside the parser (fuzzed: ~40% of corrupted binaries) — and a shield
+    inside the parser (fuzzed: ~40% of corrupted binaries) - and a shield
     thread that dies on one broken file is a shield that silently stops.
     An unreadable PE is "nothing to say", not an error.
     """

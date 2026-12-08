@@ -218,7 +218,7 @@ class MainWindow(QMainWindow):
 
     def _build_tray(self) -> None:
         self._tray = QSystemTrayIcon(icons.app_icon(64), self)
-        self._tray.setToolTip(f"{APP_NAME} — protection active")
+        self._tray.setToolTip(f"{APP_NAME} - protection active")
 
         menu = QMenu()
         self._tray_status = QAction("", menu)
@@ -279,7 +279,7 @@ class MainWindow(QMainWindow):
     def _refresh_status(self) -> None:
         ctx = self._ctx
         # `active`, not `running`: a shield can be switched on and still watch
-        # nothing (empty list, unplugged drive) — that is not "protected".
+        # nothing (empty list, unplugged drive) - that is not "protected".
         file_on = ctx.file_shield is not None and ctx.file_shield.active
         ransom_on = ctx.ransomware_shield is not None and ctx.ransomware_shield.active
         protected = file_on and ransom_on
@@ -299,7 +299,7 @@ class MainWindow(QMainWindow):
         if hasattr(self, "_tray"):
             self._tray.setIcon(tone_icon)
             self._tray.setToolTip(
-                f"{APP_NAME} — protected" if protected else f"{APP_NAME} — protection incomplete"
+                f"{APP_NAME} - protected" if protected else f"{APP_NAME} - protection incomplete"
             )
             self._tray_status.setText(
                 "Status: protected" if protected else "Status: protection incomplete"
@@ -315,21 +315,21 @@ class MainWindow(QMainWindow):
     def _on_file_detection(self, result: ScanResult, action: str) -> None:
         name = os.path.basename(result.path)
         if action == "quarantined":
-            message = f"“{result.detection}” in {name} — the file has been quarantined."
+            message = f"“{result.detection}” in {name} - the file has been quarantined."
             tone, icon_name = "warn", "archive"
-            tray_title = "File Shield — threat quarantined"
+            tray_title = "File Shield - threat quarantined"
             events.log("threat", f"Threat “{result.detection}” detected in {name}.", result.path)
             events.log("quarantine", f"Quarantined: {name}", result.detection)
         elif result.verdict == Verdict.SUSPICIOUS:
             # Heuristics are a hint, never a verdict: say "suspicious", not "threat".
-            message = f"Suspicious file {name} — {result.detection}. Review it before running it."
+            message = f"Suspicious file {name} - {result.detection}. Review it before running it."
             tone, icon_name = "warn", "alert"
-            tray_title = "File Shield — suspicious file"
-            events.log("threat", f"Suspicious file: {name}", f"{result.detection} — {result.path}")
+            tray_title = "File Shield - suspicious file"
+            events.log("threat", f"Suspicious file: {name}", f"{result.detection} - {result.path}")
         else:
             message = f"Threat “{result.detection}” detected in {name}."
             tone, icon_name = "bad", "virus"
-            tray_title = "File Shield — threat detected"
+            tray_title = "File Shield - threat detected"
             events.log("threat", message, result.path)
 
         self._toast(message, tone, icon_name)
@@ -349,9 +349,9 @@ class MainWindow(QMainWindow):
 
     def _on_ransom_alert(self, title: str, details: str) -> None:
         events.log("ransom", f"Ransomware Shield: {title}", details)
-        self._toast(f"{title} — {details}", "bad", "alert")
+        self._toast(f"{title} - {details}", "bad", "alert")
         self._tray.showMessage(
-            f"Ransomware Shield — {title}", details, QSystemTrayIcon.Critical, 15000,
+            f"Ransomware Shield - {title}", details, QSystemTrayIcon.Critical, 15000,
         )
         self._refresh_visible()
 
@@ -377,7 +377,7 @@ class MainWindow(QMainWindow):
         if stored:
             try:
                 # restoreGeometry returns False for data from a screen layout
-                # that no longer exists — fall back instead of a 0-sized window.
+                # that no longer exists - fall back instead of a 0-sized window.
                 if self.restoreGeometry(QByteArray(base64.b64decode(stored))) and self._on_screen():
                     return
             except (ValueError, TypeError):
@@ -418,13 +418,13 @@ class MainWindow(QMainWindow):
     def closeEvent(self, event) -> None:  # noqa: N802 - Qt API
         self._save_geometry()
         # Windows logoff/shutdown: Qt closes every window on WM_QUERYENDSESSION
-        # and an *ignored* close cancels the session — the user gets a
+        # and an *ignored* close cancels the session - the user gets a
         # "this app is preventing shutdown" screen. Hiding to the tray is for
         # the user's click, not for the OS going down.
         if QApplication.instance().isSavingSession():
             self._really_quit = True
         if self._really_quit:
-            # Stop the GUI-side workers first — AppContext.shutdown() closes the
+            # Stop the GUI-side workers first - AppContext.shutdown() closes the
             # signature DB, and a scan still running would fault on it.
             self.scan_page.shutdown()
             self.settings_page.shutdown()
@@ -432,7 +432,7 @@ class MainWindow(QMainWindow):
             self._tray.hide()
             event.accept()
             # setQuitOnLastWindowClosed(False) keeps the app alive when the
-            # window closes to the tray — so a real exit must say so explicitly,
+            # window closes to the tray - so a real exit must say so explicitly,
             # otherwise the process lingers with no window and no tray icon.
             QApplication.quit()
             return

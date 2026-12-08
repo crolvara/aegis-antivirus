@@ -20,7 +20,7 @@ from aegis.config import QUARANTINE_DIR
 XOR_KEY = 0xA7
 # Byte-for-byte XOR as a translation table: bytes.translate() runs in C, where
 # `bytes(b ^ KEY for b in chunk)` is a Python-level loop over every byte and
-# caps out around 10 MB/s — slow enough to freeze the UI on a bulk quarantine.
+# caps out around 10 MB/s - slow enough to freeze the UI on a bulk quarantine.
 _XOR_TABLE = bytes(byte ^ XOR_KEY for byte in range(256))
 
 
@@ -76,7 +76,7 @@ class Quarantine:
         except OSError:
             # A locked source (browser still holding the handle, read-only
             # attribute) or a partial write would otherwise leave an orphan
-            # blob with no metadata — invisible in the UI, never cleaned up.
+            # blob with no metadata - invisible in the UI, never cleaned up.
             _remove_quietly(blob)
             raise
         item = QuarantineItem(
@@ -113,7 +113,7 @@ class Quarantine:
         """Restore the original file; returns the restored path.
 
         `before_write(final_path)` runs once the destination is decided and
-        before a single byte lands there — the File Shield hooks in here to
+        before a single byte lands there - the File Shield hooks in here to
         suppress the path, and the destination is *not* always the original
         one (an occupied path gets a `restored_` prefix).
         """

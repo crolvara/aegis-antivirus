@@ -205,7 +205,7 @@ class Scanner:
         """Hot spots: user folders, temp, startup, running process binaries."""
         home = Path.home()
         candidates = [home / "Downloads", home / "Desktop", home / "Documents"]
-        # `Path("")` is `.` and exists — an unset variable must not turn into
+        # `Path("")` is `.` and exists - an unset variable must not turn into
         # "scan the current working directory".
         if os.environ.get("TEMP"):
             candidates.append(Path(os.environ["TEMP"]))

@@ -27,7 +27,7 @@ class YaraEngine:
         """Compile every .yar file; a broken one is skipped and reported.
 
         One syntax error used to raise out of the constructor and abort the
-        whole app at start-up — invisibly, since start.bat runs pythonw. Each
+        whole app at start-up - invisibly, since start.bat runs pythonw. Each
         file is now validated on its own so the good rules still load, and
         `errors` tells the UI what was left out.
         """

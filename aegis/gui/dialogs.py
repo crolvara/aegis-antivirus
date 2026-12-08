@@ -1,7 +1,7 @@
 """Message boxes with explicit button labels and safe defaults.
 
 Qt's stock buttons render as a bare "Yes"/"No" that says nothing about the
-action, and `QMessageBox.question` defaults to the affirmative — the wrong
+action, and `QMessageBox.question` defaults to the affirmative - the wrong
 default for a "delete forever" prompt. Every dialog in the app goes through here.
 """
 

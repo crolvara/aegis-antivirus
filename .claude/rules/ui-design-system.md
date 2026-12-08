@@ -1,7 +1,7 @@
 # UI дизайн система
 
 Целият интерфейс стои върху `aegis/gui/theme.py` (токени) и
-`aegis/gui/widgets.py` (компоненти). Страниците са тънки — те подреждат
+`aegis/gui/widgets.py` (компоненти). Страниците са тънки - те подреждат
 компоненти, не измислят стилове.
 
 ## Забранено в страниците
@@ -9,7 +9,7 @@
 - **Hex цветове и magic spacing.** Само `COLORS[...]`, `SPACE[...]`, `RADIUS[...]`.
 - **Per-instance `setStyleSheet`.** Единственото приемливо изключение е един
   динамичен цвят на отделен етикет (напр. стойност на StatCard). Всичко
-  повтарящо се (редове в таблица!) минава през глобално QSS property —
+  повтарящо се (редове в таблица!) минава през глобално QSS property -
   виж `QLabel[fileName="true"]`. Per-instance sheets се парсват за всеки widget.
 - **Emoji като икони.** Само `icons.py`.
 - **Гол `QMessageBox`.** Само `dialogs.ask()` / `dialogs.inform()`.
@@ -27,7 +27,7 @@ chip, card tint, banner, toast, точка и текст. Никога не из
 ## Скелет на страница
 
 ```python
-class XPage(ScrollPage):            # никога гол QWidget — дълга страница се отрязва
+class XPage(ScrollPage):            # никога гол QWidget - дълга страница се отрязва
     def __init__(self, ctx):
         super().__init__()
         self.body.addWidget(PageHeader("Заглавие", "подзаглавие"))
@@ -46,7 +46,7 @@ fit_columns(table, stretch_column=0, fixed={2: 150, 3: 132})  # fixed за ко�
 frame, set_empty = table_card(table, EmptyState(...))
 ```
 
-- Колона с cell widget **трябва** да е `fixed` — `ResizeToContents` мери само
+- Колона с cell widget **трябва** да е `fixed` - `ResizeToContents` мери само
   items и колоната се свива до заглавието.
 - Cell widget само за показване → `passthrough(widget)` + празен `QTableWidgetItem`
   за tooltip и селекция.
@@ -62,7 +62,7 @@ frame, set_empty = table_card(table, EmptyState(...))
 - Икон-бутон без tooltip не съществува: `icon_button(name, tooltip)` слага и
   `accessibleName`.
 - Всеки интерактивен елемент има видим `:focus` стил.
-- Формов ред = `SettingRow(title, description, control)` — контрола без
+- Формов ред = `SettingRow(title, description, control)` - контрола без
   обяснение какво прави е недовършена.
 - Числово поле = `NumberInput` (native spin стрелките не са стилизируеми и са
   3px мишена).
@@ -71,7 +71,7 @@ frame, set_empty = table_card(table, EmptyState(...))
 
 - Действие без резултат на екрана = бъг. Използвай `notify` сигнала на
   страницата (in-app toast) за краткото, `Banner` за състоянието на секцията.
-- Windows tray balloon-ите се потискат от Focus Assist — те са **допълнение**
+- Windows tray balloon-ите се потискат от Focus Assist - те са **допълнение**
   към in-app toast, не заместител.
-- Деструктивно действие: `dialogs.ask(..., destructive=True)` — фокусът остава
+- Деструктивно действие: `dialogs.ask(..., destructive=True)` - фокусът остава
   на „Отказ", бутонът за потвърждение е червен.

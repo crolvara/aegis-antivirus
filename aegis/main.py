@@ -47,7 +47,7 @@ def _use_system_certificates() -> None:
 
     `requests` ships its own CA bundle (certifi), which does not know the
     root certificate an antivirus (AVG on this machine) or a corporate proxy
-    injects for HTTPS inspection — every update and VirusTotal lookup then
+    injects for HTTPS inspection - every update and VirusTotal lookup then
     fails with CERTIFICATE_VERIFY_FAILED while the browser works fine.
     """
     try:
@@ -87,7 +87,7 @@ def main() -> int:
         dialogs.inform(
             None, APP_NAME,
             "Aegis is already running.",
-            detail="Look for the shield icon in the system tray — click it to open the window.",
+            detail="Look for the shield icon in the system tray - click it to open the window.",
             tone="info",
         )
         return 0

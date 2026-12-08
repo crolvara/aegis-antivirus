@@ -5,7 +5,7 @@ User-mode detection of ransomware symptoms inside protected folders:
   2. Mass modification burst: many distinct files changed within a short window.
   3. Ransom-note filenames appearing.
 
-On alert the shield reports which process is the most likely culprit — the
+On alert the shield reports which process is the most likely culprit - the
 one writing the most to disk *right now* (measured as a delta over a short
 window, not the lifetime counter) so the user can terminate it.
 """
@@ -27,7 +27,7 @@ from aegis.config import Config
 
 # Extensions that are (near) exclusively ransomware artefacts. Deliberately
 # *not* here despite appearing on some lists: .enc, .wallet, .locked, .micro,
-# .stop, .thor, .sage, .hive, .odin — all have everyday legitimate uses
+# .stop, .thor, .sage, .hive, .odin - all have everyday legitimate uses
 # (crypto wallets, Hive DB files, generic "encoded" data…) and one such file
 # copied into Documents raised a red alert.
 RANSOM_EXTENSIONS = {
@@ -56,7 +56,7 @@ class _ProtectHandler(FileSystemEventHandler):
     Deletions deliberately do not: ransomware that matters writes encrypted
     copies (counted), while a plain delete burst is what *we* produce when
     quarantining findings out of a protected folder, or what the user
-    produces by emptying a directory — both used to trigger a red alert.
+    produces by emptying a directory - both used to trigger a red alert.
     """
 
     def __init__(self, shield: "RansomwareShield") -> None:
@@ -81,7 +81,7 @@ class RansomwareShield:
         config: Config,
         on_alert: Callable[[str, str], None],
     ) -> None:
-        """on_alert(title, details) — fired from a background thread."""
+        """on_alert(title, details) - fired from a background thread."""
         self._config = config
         self._on_alert = on_alert
         self._observer: Observer | None = None
@@ -109,7 +109,7 @@ class RansomwareShield:
 
     def start(self) -> list[str]:
         if self._observer is not None:
-            self.stop(wait=False)  # GUI thread — never block on a join here
+            self.stop(wait=False)  # GUI thread - never block on a join here
         observer = Observer()
         handler = _ProtectHandler(self)
         watched: list[str] = []
@@ -188,7 +188,7 @@ class RansomwareShield:
 
         `io_counters().write_bytes` is cumulative since process start, so a
         single reading always names long-lived heavy writers (browsers, other
-        AV services) — observed live: a false alarm blamed AVGSvc/Firefox.
+        AV services) - observed live: a false alarm blamed AVGSvc/Firefox.
         Two samples a moment apart and ranking by the delta names whoever is
         actually busy during the incident.
         """

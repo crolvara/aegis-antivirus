@@ -57,7 +57,7 @@ def icon_button(
     size: int = 18,
     variant: str = "ghost",
 ) -> QPushButton:
-    """Compact icon-only button. Always tooltipped — an icon alone is not a label."""
+    """Compact icon-only button. Always tooltipped - an icon alone is not a label."""
     btn = QPushButton()
     btn.setIcon(icons.icon(name, TONES.get(tone, COLORS["text_dim"]), size))
     btn.setIconSize(QSize(size, size))
@@ -129,7 +129,7 @@ def format_size(size: float) -> str:
 
 
 def format_count(value: int) -> str:
-    """Thin-space grouping — Bulgarian number convention."""
+    """Thin-space grouping - Bulgarian number convention."""
     return f"{value:,}".replace(",", " ")
 
 
@@ -261,7 +261,7 @@ class StatusDot(QLabel):
 
 
 class IconChip(QFrame):
-    """Tinted rounded square holding an icon — the visual anchor of a stat card."""
+    """Tinted rounded square holding an icon - the visual anchor of a stat card."""
 
     def __init__(self, icon_name: str, tone: str = "neutral", size: int = 38) -> None:
         super().__init__()
@@ -286,7 +286,7 @@ class IconChip(QFrame):
 
 
 class ElidedLabel(QLabel):
-    """Elides in the middle — file paths stay readable at both ends and the
+    """Elides in the middle - file paths stay readable at both ends and the
     layout never jumps when a long path arrives."""
 
     def __init__(self, text: str = "", mode: Qt.TextElideMode = Qt.ElideMiddle) -> None:
@@ -427,7 +427,7 @@ class PageHeader(QWidget):
 
 class ScrollPage(QScrollArea):
     """Scrollable page shell. Long pages must never clip at the 620px minimum
-    window height — that was the single worst layout bug in the old build."""
+    window height - that was the single worst layout bug in the old build."""
 
     def __init__(self, margins: int = 28, spacing: int = SPACE["xl"]) -> None:
         super().__init__()
@@ -741,7 +741,7 @@ class FolderListEditor(QWidget):
         if not chosen:
             return
         # QFileDialog returns forward slashes on Windows while the stored
-        # defaults use backslashes — without normalising, the same folder can be
+        # defaults use backslashes - without normalising, the same folder can be
         # added twice and gets watched twice.
         folder = str(Path(chosen))
         folders = [str(Path(f)) for f in self._ctx.config.get(self._key, [])]
@@ -822,7 +822,7 @@ def fit_columns(
     stretch_column: int = 0,
     fixed: dict[int, int] | None = None,
 ) -> None:
-    """Size columns. `fixed` is required for columns holding cell *widgets* —
+    """Size columns. `fixed` is required for columns holding cell *widgets* -
     ResizeToContents measures items only, so a widget-only column collapses."""
     header = table.horizontalHeader()
     fixed = fixed or {}
@@ -855,7 +855,7 @@ class Toast(QFrame):
         glyph = QLabel()
         glyph.setPixmap(icons.pixmap(icon_name, TONES.get(tone, COLORS["info"]), 20))
         # Shield alerts carry multi-line details (paths, process lists); a toast
-        # is a glance, not a report — keep it to a few lines.
+        # is a glance, not a report - keep it to a few lines.
         compact = " · ".join(part.strip() for part in text.splitlines() if part.strip())
         if len(compact) > 170:
             compact = compact[:167].rstrip() + "…"
@@ -942,7 +942,7 @@ class ToastHost(QObject):
             timer.start(timeout)
 
     def raise_all(self) -> None:
-        """Re-stack above the pages — switching pages re-raises the stack."""
+        """Re-stack above the pages - switching pages re-raises the stack."""
         for toast in self._toasts:
             try:
                 toast.raise_()
